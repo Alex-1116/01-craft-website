@@ -1,0 +1,171 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  /* 将标题字体也改为 serif，统一东方美学风格，或者保持无衬线但加粗 */
+  --font-heading: "Source Han Serif SC", "Source Han Serif CN", "Noto Serif SC", "SimSun", "STSong", serif;
+  --font-serif: "Source Han Serif SC", "Source Han Serif CN", "Noto Serif SC", "SimSun", "STSong", serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: hsl(0, 0%, 98%); /* 浅灰白底 */
+  --foreground: hsl(0, 0%, 9%); /* 深灰/黑 */
+  --card: hsl(0, 0%, 100%); /* 纯白卡片 */
+  --card-foreground: hsl(0, 0%, 9%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(0, 0%, 9%);
+  
+  /* 优化：浅色模式下，改用低饱和度、偏暗的古铜金/黑金，确保与白色文字有极好的对比度，尽显克制的高级感 */
+  --primary: hsl(45, 25%, 38%); 
+  --primary-foreground: hsl(0, 0%, 100%); 
+  
+  --secondary: hsl(0, 0%, 94%);
+  --secondary-foreground: hsl(0, 0%, 9%);
+  --muted: hsl(0, 0%, 94%);
+  --muted-foreground: hsl(0, 0%, 45%);
+  
+  /* 优化：Hover 状态的强调色改为极浅的香槟底色 */
+  --accent: hsl(45, 20%, 94%);
+  --accent-foreground: hsl(45, 25%, 38%); 
+  
+  --destructive: hsl(0, 84%, 60%);
+  --border: hsl(0, 0%, 89%);
+  --input: hsl(0, 0%, 89%);
+  --ring: hsl(45, 25%, 38%); 
+  
+  --chart-1: hsl(45, 25%, 38%);
+  --chart-2: hsl(45, 20%, 30%);
+  --chart-3: hsl(0, 0%, 20%);
+  --chart-4: hsl(0, 0%, 40%);
+  --chart-5: hsl(0, 0%, 60%);
+  
+  --radius: 6px; /* 进一步缩小圆角，更显方正和专业 */
+  
+  --sidebar: hsl(0, 0%, 98%);
+  --sidebar-foreground: hsl(0, 0%, 9%);
+  --sidebar-primary: hsl(45, 25%, 38%);
+  --sidebar-primary-foreground: hsl(0, 0%, 100%);
+  --sidebar-accent: hsl(45, 20%, 94%);
+  --sidebar-accent-foreground: hsl(45, 25%, 38%);
+  --sidebar-border: hsl(0, 0%, 89%);
+  --sidebar-ring: hsl(45, 25%, 38%);
+}
+
+.dark {
+  --background: hsl(0, 0%, 2%); /* 进一步加深背景至几乎纯黑 */
+  --foreground: hsl(0, 0%, 95%); /* 浅灰文字 */
+  
+  /* 优化：增加卡片与背景的亮度对比，让卡片在深色模式下凸显出来 */
+  --card: hsl(0, 0%, 9%); /* 提升卡片的明度，与2%的背景形成明显的层级 */
+  --card-foreground: hsl(0, 0%, 95%);
+  --popover: hsl(0, 0%, 9%);
+  --popover-foreground: hsl(0, 0%, 95%);
+  
+  /* 优化：深色模式下，改用明亮但柔和的香槟金，文字用纯黑，对比强烈且奢华 */
+  --primary: hsl(45, 40%, 65%); 
+  --primary-foreground: hsl(0, 0%, 4%); 
+  
+  --secondary: hsl(0, 0%, 14%);
+  --secondary-foreground: hsl(0, 0%, 95%);
+  --muted: hsl(0, 0%, 14%);
+  --muted-foreground: hsl(0, 0%, 65%);
+  
+  /* 优化：深色下的 Hover 状态改为暗金底色 */
+  --accent: hsl(45, 30%, 15%);
+  --accent-foreground: hsl(45, 40%, 65%);
+  
+  --destructive: hsl(0, 62%, 30%);
+  
+  /* 优化：加强边框颜色的对比度，让卡片边缘更加清晰 */
+  --border: hsl(0, 0%, 18%);
+  --input: hsl(0, 0%, 18%);
+  --ring: hsl(45, 40%, 65%);
+  
+  --chart-1: hsl(45, 40%, 65%);
+  --chart-2: hsl(45, 30%, 45%);
+  --chart-3: hsl(0, 0%, 80%);
+  --chart-4: hsl(0, 0%, 60%);
+  --chart-5: hsl(0, 0%, 40%);
+  
+  --sidebar: hsl(0, 0%, 4%); /* 侧边栏稍微比主背景亮一点点，或者保持一致，靠右边框区分 */
+  --sidebar-foreground: hsl(0, 0%, 95%);
+  --sidebar-primary: hsl(45, 40%, 65%);
+  --sidebar-primary-foreground: hsl(0, 0%, 4%);
+  --sidebar-accent: hsl(45, 30%, 15%);
+  --sidebar-accent-foreground: hsl(45, 40%, 65%);
+  --sidebar-border: hsl(0, 0%, 18%);
+  --sidebar-ring: hsl(45, 40%, 65%);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  /* Remove default font-sans for html to allow serif to work */
+}
+
+@layer components {
+  /* 专属修饰符：商品详情页图文隔离样式，确保图片无边框、无间距且占满宽度，适合商品长图拼接 */
+  .prose-product img {
+    margin: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  
+  .prose-product p:has(img) {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
